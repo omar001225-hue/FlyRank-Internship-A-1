@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from pydantic import BaseModel 
 
 app = FastAPI()
 
@@ -61,3 +62,33 @@ def find(id: int):
         "Error Status": "404",
         "Error": f"Task {id} NOT FOUND"
     }
+
+
+class TaskCreate(BaseModel):
+
+    title:str
+
+
+
+@app.post("/tasks")
+def create(tasks : TaskCreate) :
+
+    if tasks.title == "" : 
+        return {
+            "Error" : "Title is empty " , 
+            "Status" : 400
+        }
+ 
+
+
+    Tasks.append(
+        {
+            "id": len(Tasks) + 1 , 
+            "Title" : tasks.title , 
+            "Done" : False
+        }
+    )
+
+    return {"Task Added " , 
+            "Status :  201 " 
+            }
