@@ -74,7 +74,7 @@ class TaskCreate(BaseModel):
 @app.post("/tasks")
 def create(tasks : TaskCreate) :
 
-    if tasks.title == "" : 
+    if tasks.Title == "" : 
         return {
             "Error" : "Title is empty " , 
             "Status" : 400
@@ -85,7 +85,7 @@ def create(tasks : TaskCreate) :
     Tasks.append(
         {
             "id": len(Tasks) + 1 , 
-            "Title" : tasks.title , 
+            "Title" : tasks.Title , 
             "Done" : False
         }
     )
