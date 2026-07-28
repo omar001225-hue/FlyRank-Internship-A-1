@@ -66,7 +66,8 @@ def find(id: int):
 
 class TaskCreate(BaseModel):
 
-    title:str
+    Title : str
+    Done : bool 
 
 
 
@@ -89,6 +90,61 @@ def create(tasks : TaskCreate) :
         }
     )
 
-    return {"Task Added " , 
+    return {"Task Added " 
             "Status :  201 " 
             }
+
+@app.put("/tasks/{id}")
+def change(id : int , tasks : TaskCreate):
+
+     found = False
+       
+
+     if tasks.Title=="":
+            return {
+                "Empty Body " 
+                "Error 400 "
+    
+            }
+
+
+     for t in Tasks : 
+         if t["id"] == id :
+                    found = True 
+                    t["Title"] = tasks.Title 
+                    t["Done"] = tasks.Done 
+                    return t
+         
+     if found == False :
+          return {"Unknown ID    Error 404 " }    
+    
+
+    
+     
+     
+@app.delete("/tasks/{id}")
+def remove(id:int):
+    found = False 
+
+    for t in Tasks : 
+          if t["id"] == id :
+               found = True  
+               t.pop("id")
+               return {
+                    "No Content - Content Successfully removed "
+               }
+
+    if found == False : 
+         return {
+              "Unknown ID -> Error - 404  "
+         }
+
+
+    
+
+    
+    
+
+
+
+
