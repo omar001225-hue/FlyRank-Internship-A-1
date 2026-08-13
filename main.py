@@ -65,7 +65,7 @@ def find(id: int):
 
     return row
 
-"""""
+
 class TaskCreate(BaseModel):
 
     Title : str
@@ -84,18 +84,14 @@ def create(tasks : TaskCreate) :
  
 
 
-    Tasks.append(
-        {
-            "id": len(Tasks) + 1 , 
-            "Title" : tasks.Title , 
-            "Done" : False
-        }
-    )
+    cmnd.execute ("Insert into tasks (Title , Done) Values (?,?)" , (tasks.Title , tasks.Done))
+    db.commit()
 
+    
     return {"Task Added " 
             "Status :  201 " 
             }
-
+""""""""""
 @app.put("/tasks/{id}")
 def change(id : int , tasks : TaskCreate):
 
