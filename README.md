@@ -86,15 +86,8 @@ HTTP/1.1 200 OK
 
 ## Swagger UI
 
-Paste a screenshot of
+<img width="957" height="418" alt="swagger" src="https://github.com/user-attachments/assets/fc62d233-1762-40ac-8e82-50127c71546b" />
 
-http://127.0.0.1:8000/docs
-
-here.
-
-```
-![Swagger UI](swagger.png)
-```
 
 ---
 
