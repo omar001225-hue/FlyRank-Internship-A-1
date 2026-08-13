@@ -23,36 +23,9 @@ if count == 0 :
 
      cmnd.execute("INSERT INTO tasks (title , done) VALUES (?,?)", ("FINISH ASSIGNMENT" , 1) )
                      
-db.commit()
-db.close()
+
 
 app = FastAPI()
-
-Tasks =  [ 
-
-    {
-        "id" : 1  ,
-        "Title" : "Tasks 1 "  , 
-        "Done" : True 
-
-    } , 
-
-    {
-        "id" : 2  , 
-        "Title" : "Task 2 " , 
-        "Done" : False  , 
-
-    }
-    , 
-    {
-        "id" : 3 , 
-        "Title" : "Task 3 " , 
-        "Done" : False 
-    }
-]
-
-
-
 
 
 
@@ -72,23 +45,30 @@ def health():
 
 
 @app.get("/tasks")
-def tasks(): 
-    return Tasks 
+def tasks():
+    cmnd.execute("SELECT * FROM tasks")
+    rows = cmnd.fetchall()
+    return rows
 
 
+# STAGE 1: GET ONE TASK FROM DATABASE
 @app.get("/tasks/{id}")
 def find(id: int):
+    cmnd.execute(
+        "SELECT * FROM tasks WHERE id = ?",
+        (id,)
+    )
 
-    for task in Tasks:
-        if task["id"] == id:
-            return task
+    row = cmnd.fetchone()
 
-    return {
-        "Error Status": "404",
-        "Error": f"Task {id} NOT FOUND"
-    }
+    if row is None:
+        return {
+            "error": "Task not found"
+        }
 
+    return row
 
+"""""
 class TaskCreate(BaseModel):
 
     Title : str
@@ -165,8 +145,9 @@ def remove(id:int):
          }
 
 
-    
-
+    """
+db.commit()
+db.close()
     
     
 
