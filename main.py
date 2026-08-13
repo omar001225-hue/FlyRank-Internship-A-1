@@ -87,58 +87,58 @@ def create(tasks : TaskCreate) :
     cmnd.execute ("Insert into tasks (Title , Done) Values (?,?)" , (tasks.Title , tasks.Done))
     db.commit()
 
-    
+
     return {"Task Added " 
             "Status :  201 " 
             }
-""""""""""
+
 @app.put("/tasks/{id}")
-def change(id : int , tasks : TaskCreate):
+def change(id: int, tasks: TaskCreate):
 
-     found = False
-       
+    if tasks.Title == "":
+        return {
+            "Error": "Title is empty",
+            "Status": 400
+        }
 
-     if tasks.Title=="":
-            return {
-                "Empty Body " 
-                "Error 400 "
-    
-            }
+    cmnd.execute(
+        "UPDATE tasks SET title = ?, done = ? WHERE id = ?",
+        (tasks.Title, tasks.Done, id)
+    )
 
+    db.commit()
 
-     for t in Tasks : 
-         if t["id"] == id :
-                    found = True 
-                    t["Title"] = tasks.Title 
-                    t["Done"] = tasks.Done 
-                    return t
-         
-     if found == False :
-          return {"Unknown ID    Error 404 " }    
-    
+    if cmnd.rowcount == 0:
+        return {
+            "error": "Task not found"
+        }
 
+    return {
+        "id": id,
+        "Title": tasks.Title,
+        "Done": tasks.Done
+    }
     
      
      
 @app.delete("/tasks/{id}")
-def remove(id:int):
-    found = False 
+def remove(id: int):
 
-    for t in Tasks : 
-          if t["id"] == id :
-               found = True  
-               t.pop("id")
-               return {
-                    "No Content - Content Successfully removed "
-               }
+    cmnd.execute(
+        "DELETE FROM tasks WHERE id = ?",
+        (id,)
+    )
 
-    if found == False : 
-         return {
-              "Unknown ID -> Error - 404  "
-         }
+    db.commit()
 
+    if cmnd.rowcount == 0:
+        return {
+            "error": "Task not found"
+        }
 
-    """
+    return {
+        "message": "Task deleted successfully"
+    }
     
     
 
