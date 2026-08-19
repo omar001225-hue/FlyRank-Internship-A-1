@@ -1,29 +1,7 @@
 from fastapi import FastAPI
 from pydantic import BaseModel 
-import _sqlite3 
-
-db = _sqlite3.connect('tasks.db', check_same_thread=False)  
-cmnd = db.cursor()
-
-cmnd.execute('''
-    CREATE TABLE IF NOT EXISTS tasks (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        title TEXT NOT NULL,
-        done INTEGER DEFAULT 0
-    )
-''')
-
-cmnd.execute("SELECT COUNT (*) FROM tasks")
-count =  cmnd.fetchone()[0]
-
-if count == 0 :
-     cmnd.execute("INSERT INTO tasks (title , done) VALUES (?,?)", ("LEARN SQLITE" , 0) )
-
-     cmnd.execute("INSERT INTO tasks (title , done) VALUES (?,?)", ("BULID Fast API" , 0) )
-
-     cmnd.execute("INSERT INTO tasks (title , done) VALUES (?,?)", ("FINISH ASSIGNMENT" , 1) )
-    
-db.commit()
+import database
+from dotenv import load_dotenv
 
 app = FastAPI()
 @app.get("/") 
