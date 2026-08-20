@@ -62,8 +62,8 @@ def create(tasks : TaskCreate) :
  
 
 
-    cmnd.execute ("Insert into tasks (Title , Done) Values (?,?)" , (tasks.Title , tasks.Done))
-    db.commit()
+    database.cmnd.execute ("Insert into tasks (Title , Done) Values (%s,%s)" , (tasks.Title , tasks.Done))
+    database.db.commit()
 
 
     return {"Task Added " 
@@ -79,14 +79,14 @@ def change(id: int, tasks: TaskCreate):
             "Status": 400
         }
 
-    cmnd.execute(
-        "UPDATE tasks SET title = ?, done = ? WHERE id = ?",
+    database.cmnd.execute(
+        "UPDATE tasks SET title = %s, done = %s WHERE id = %s",
         (tasks.Title, tasks.Done, id)
     )
 
-    db.commit()
+    database.db.commit()
 
-    if cmnd.rowcount == 0:
+    if database.cmnd.rowcount == 0:
         return {
             "error": "Task not found"
         }
@@ -102,14 +102,14 @@ def change(id: int, tasks: TaskCreate):
 @app.delete("/tasks/{id}")
 def remove(id: int):
 
-    cmnd.execute(
-        "DELETE FROM tasks WHERE id = ?",
+    database.cmnd.execute(
+        "DELETE FROM tasks WHERE id = %s",
         (id,)
     )
 
-    db.commit()
+    database.db.commit()
 
-    if cmnd.rowcount == 0:
+    if database.cmnd.rowcount == 0:
         return {
             "error": "Task not found"
         }
