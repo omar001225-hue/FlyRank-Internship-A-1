@@ -21,20 +21,20 @@ def health():
 
 @app.get("/tasks")
 def tasks():
-    cmnd.execute("SELECT * FROM tasks")
-    rows = cmnd.fetchall()
+    database.cmnd.execute("SELECT * FROM tasks")
+    rows = database.cmnd.fetchall()
     return rows
 
 
 # STAGE 1: GET ONE TASK FROM DATABASE
 @app.get("/tasks/{id}")
 def find(id: int):
-    cmnd.execute(
-        "SELECT * FROM tasks WHERE id = ?",
+    database.cmnd.execute(
+        "SELECT * FROM tasks WHERE id = %s",
         (id,)
     )
 
-    row = cmnd.fetchone()
+    row = database.cmnd.fetchone()
 
     if row is None:
         return {
